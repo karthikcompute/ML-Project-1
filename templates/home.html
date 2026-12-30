@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Performance Prediction</title>
+    <style>
+      body { background: #f4f7fb; color: #183153; font: 16px/1.5 Arial, sans-serif; margin: 0; }
+      main { background: white; border-radius: 10px; box-shadow: 0 4px 18px #18315318; margin: 3rem auto; max-width: 680px; padding: 2rem; }
+      form { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      label { display: grid; gap: .35rem; }
+      select, input, button { border: 1px solid #b7c6d8; border-radius: 5px; font: inherit; padding: .6rem; }
+      button { background: #1769aa; color: white; cursor: pointer; grid-column: 1 / -1; }
+      .message { background: #edf5fc; border-radius: 5px; margin-top: 1rem; padding: .8rem; }
+      .error { background: #fff0f0; color: #a12121; }
+      @media (max-width: 600px) { form { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Student Exam Performance Prediction</h1>
+      <form action="{{ url_for('predict_datapoint') }}" method="post">
+        <label>Gender
+          <select name="gender" required>
+            <option value="" disabled selected>Select gender</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </label>
+        <label>Race or ethnicity
+          <select name="ethnicity" required>
+            <option value="" disabled selected>Select group</option>
+            <option value="group A">Group A</option><option value="group B">Group B</option>
+            <option value="group C">Group C</option><option value="group D">Group D</option>
+            <option value="group E">Group E</option>
+          </select>
+        </label>
+        <label>Parental level of education
+          <select name="parental_level_of_education" required>
+            <option value="" disabled selected>Select education</option>
+            <option value="associate's degree">Associate's degree</option>
+            <option value="bachelor's degree">Bachelor's degree</option>
+            <option value="high school">High school</option>
+            <option value="master's degree">Master's degree</option>
+            <option value="some college">Some college</option>
+            <option value="some high school">Some high school</option>
+          </select>
+        </label>
+        <label>Lunch
+          <select name="lunch" required>
+            <option value="" disabled selected>Select lunch</option>
+            <option value="free/reduced">Free/reduced</option>
+            <option value="standard">Standard</option>
+          </select>
+        </label>
+        <label>Test preparation course
+          <select name="test_preparation_course" required>
+            <option value="" disabled selected>Select course status</option>
+            <option value="none">None</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+        <label>Reading score (0–100)
+          <input name="reading_score" type="number" min="0" max="100" required>
+        </label>
+        <label>Writing score (0–100)
+          <input name="writing_score" type="number" min="0" max="100" required>
+        </label>
+        <button type="submit">Predict mathematics score</button>
+      </form>
+      {% if error %}<p class="message error" role="alert">{{ error }}</p>{% endif %}
+      {% if results is defined and results is not none %}
+        <p class="message" role="status">Predicted mathematics score: {{ "%.2f"|format(results) }}</p>
+      {% endif %}
+      <p><a href="{{ url_for('index') }}">Home</a></p>
+    </main>
+  </body>
+</html>

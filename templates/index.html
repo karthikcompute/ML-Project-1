@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Performance Indicator</title>
+    <style>
+      body { background: #f4f7fb; color: #183153; font: 16px/1.5 Arial, sans-serif; margin: 0; }
+      main { margin: 12vh auto; max-width: 680px; padding: 2rem; text-align: center; }
+      a { background: #1769aa; border-radius: 6px; color: white; display: inline-block; padding: .8rem 1.2rem; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Student Exam Performance Indicator</h1>
+      <p>Estimate a student's mathematics score from their background and reading and writing scores.</p>
+      <a href="{{ url_for('predict_datapoint') }}">Start prediction</a>
+    </main>
+  </body>
+</html>
